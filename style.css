@@ -1,0 +1,644 @@
+/*------------------------------------------
+  Variáveis CSS - Tema e Acessibilidade
+-------------------------------------------*/
+:root {
+  --bg: #ffffff;
+  --fg: #111827;
+  --accent: #0ea5a4;
+  --accent-dark: #0b7e7a;
+  --muted: #6b7280;
+  --focus: #f59e0b;
+  --error: #ef4444;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --font-family: 'Inter', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-size: 16px;
+  --line-height: 1.6;
+  --spacing: 1rem;
+  --radius: 8px;
+  --transition: all 0.3s ease;
+  --shadow-light: rgba(0, 0, 0, 0.05);
+  --shadow-medium: rgba(0, 0, 0, 0.1);
+  --shadow-dark: rgba(0, 0, 0, 0.15);
+  --border-color: #d1d5db;
+}
+
+/* Acessibilidade: Alto Contraste */
+[data-high-contrast="true"] {
+  --bg: #000000;
+  --fg: #ffffff;
+  --accent: #ffd600;
+  --accent-dark: #b38f00;
+  --muted: #ffffff;
+  --focus: #ffd600;
+  --border-color: #fff;
+  --shadow-light: rgba(255, 255, 255, 0.1);
+  --shadow-medium: rgba(255, 255, 255, 0.15);
+}
+
+/* Acessibilidade: Texto Grande */
+[data-large-font="true"] {
+  --font-size: 18px;
+}
+
+/* Acessibilidade: Espaçamento Amplo */
+[data-wide-spacing="true"] {
+  --spacing: 1.5rem;
+}
+
+/*------------------------------------------
+  Reset e Global Styles
+-------------------------------------------*/
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-family);
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+  color: var(--fg);
+  background-color: var(--bg);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover, a:focus {
+  color: var(--focus);
+  text-decoration: underline;
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+  width: auto;
+  height: auto;
+  background: var(--fg);
+  color: var(--bg);
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  border-radius: var(--radius);
+  z-index: 10000;
+  transition: left 0.3s ease;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  outline: none;
+}
+
+/*------------------------------------------
+  Layout - Header, Main, Footer
+-------------------------------------------*/
+header {
+  padding: var(--spacing);
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg);
+  box-shadow: 0 2px 6px var(--shadow-light);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header h1#site-title {
+  font-size: 2.75rem;
+  font-weight: 800;
+  margin: 0 0 0.25rem 0;
+  color: var(--accent-dark);
+  line-height: 1.1;
+  text-shadow: 0 1px 2px var(--shadow-light);
+}
+
+header p#tagline {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0 0 var(--spacing) 0;
+  letter-spacing: 0.025em;
+}
+
+main {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 var(--spacing);
+}
+
+footer {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted);
+  padding: 2rem 0;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg);
+  user-select: none;
+}
+
+/*------------------------------------------
+  Card Component
+-------------------------------------------*/
+.card {
+  background-color: var(--bg);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px var(--shadow-light);
+  border: 1px solid var(--border-color);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: var(--spacing);
+  transition: var(--transition);
+  color: var(--fg);
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover,
+.card:focus-within {
+  box-shadow: 0 6px 20px var(--shadow-medium);
+  transform: translateY(-3px);
+}
+
+/*------------------------------------------
+  Grid Layout
+-------------------------------------------*/
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--spacing);
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/*------------------------------------------
+  Typography - Headings and Paragraphs
+-------------------------------------------*/
+h1, h2, h3, h4, h5, h6 {
+  color: var(--fg);
+  margin-top: 0;
+  font-weight: 700;
+  line-height: 1.2;
+  user-select: none;
+  letter-spacing: 0.01em;
+}
+
+h1 { font-size: 2.75rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1rem; }
+h6 { font-size: 0.875rem; }
+
+p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-weight: 400;
+  color: var(--fg);
+  letter-spacing: 0.015em;
+}
+
+/* Lists */
+ul, ol {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+  color: var(--fg);
+}
+
+li {
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+/*------------------------------------------
+  Form Elements - Labels, Inputs, Buttons
+-------------------------------------------*/
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: var(--fg);
+  user-select: none;
+}
+
+input[type="number"],
+input[type="range"],
+input[type="text"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1.8px solid var(--border-color);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  background-color: var(--bg);
+  color: var(--fg);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  font-weight: 500;
+  font-family: var(--font-family);
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  outline-offset: 2px;
+}
+
+input[type="number"]:focus,
+input[type="range"]:focus,
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+  outline: none;
+}
+
+input[type="range"] {
+  cursor: pointer;
+  height: 2.5rem;
+  -webkit-appearance: none;
+  background: transparent;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 8px;
+  cursor: pointer;
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  border: none;
+  height: 22px;
+  width: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  margin-top: -7px;
+  -webkit-appearance: none;
+  transition: background-color 0.25s ease;
+}
+
+input[type="range"]:focus::-webkit-slider-thumb {
+  background: var(--focus);
+}
+
+input[type="range"]::-moz-range-track {
+  width: 100%;
+  height: 8px;
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+input[type="range"]::-moz-range-thumb {
+  border: none;
+  height: 22px;
+  width: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+input[type="range"]:focus::-moz-range-thumb {
+  background: var(--focus);
+}
+
+button {
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  border: none;
+  font-weight: 700;
+  font-size: 1rem;
+  font-family: var(--font-family);
+  cursor: pointer;
+  background-color: var(--accent);
+  color: var(--bg);
+  transition: var(--transition);
+  box-shadow: 0 3px 7px var(--shadow-light);
+  user-select: none;
+  outline-offset: 3px;
+  outline: none;
+}
+
+button:hover,
+button:focus {
+  background-color: var(--accent-dark);
+  box-shadow: 0 5px 15px var(--shadow-medium);
+  outline: none;
+}
+
+button:disabled {
+  background-color: var(--muted);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+  padding-right: 2rem;
+}
+
+/*------------------------------------------
+  Alert & Notice Boxes
+-------------------------------------------*/
+.alert {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  margin-bottom: var(--spacing);
+  font-weight: 600;
+  user-select: none;
+  box-shadow: 0 2px 8px var(--shadow-light);
+}
+
+.alert-error {
+  background-color: #fee2e2;
+  border-left: 5px solid var(--error);
+  color: var(--error);
+}
+
+.alert-success {
+  background-color: #d1fae5;
+  border-left: 5px solid var(--success);
+  color: var(--success);
+}
+
+.alert-warning {
+  background-color: #fef3c7;
+  border-left: 5px solid var(--warning);
+  color: var(--warning);
+}
+
+/*------------------------------------------
+  Modal / Dialog
+-------------------------------------------*/
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal {
+  background-color: var(--bg);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px var(--shadow-dark);
+  padding: 2rem;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  outline: none;
+}
+
+.modal header {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  user-select: none;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s ease;
+  user-select: none;
+}
+
+.modal-close:hover,
+.modal-close:focus {
+  color: var(--error);
+  outline: none;
+}
+
+/*------------------------------------------
+  Tooltip
+-------------------------------------------*/
+.tooltip {
+  position: relative;
+  cursor: help;
+  border-bottom: 1px dotted var(--muted);
+  user-select: none;
+}
+
+.tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--fg);
+  color: var(--bg);
+  padding: 0.3rem 0.5rem;
+  border-radius: var(--radius);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 1000;
+  user-select: none;
+}
+
+.tooltip:hover::after,
+.tooltip:focus::after {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/*------------------------------------------
+  Tables
+-------------------------------------------*/
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: var(--spacing);
+  user-select: none;
+}
+
+thead {
+  background-color: var(--accent);
+  color: var(--bg);
+  user-select: none;
+}
+
+thead th {
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  text-align: left;
+  border-bottom: 2px solid var(--accent-dark);
+}
+
+tbody td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 500;
+  color: var(--fg);
+}
+
+tbody tr:hover {
+  background-color: #f0fdfa;
+}
+
+/*------------------------------------------
+  Messages - Error, Success, Warning
+-------------------------------------------*/
+.message {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  margin-bottom: var(--spacing);
+  font-weight: 600;
+  user-select: none;
+  box-shadow: 0 2px 8px var(--shadow-light);
+}
+
+.message.error {
+  background-color: #fee2e2;
+  border-left: 5px solid var(--error);
+  color: var(--error);
+}
+
+.message.success {
+  background-color: #d1fae5;
+  border-left: 5px solid var(--success);
+  color: var(--success);
+}
+
+.message.warning {
+  background-color: #fef3c7;
+  border-left: 5px solid var(--warning);
+  color: var(--warning);
+}
+
+/*------------------------------------------
+  Loading Spinner
+-------------------------------------------*/
+.spinner {
+  border: 4px solid var(--border-color);
+  border-top: 4px solid var(--accent);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  animation: spin 1s linear infinite;
+  margin: auto;
+  user-select: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/*------------------------------------------
+  Custom Scrollbar (Webkit Browsers)
+-------------------------------------------*/
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+  border-radius: var(--radius);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--accent);
+  border-radius: var(--radius);
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--accent-dark);
+}
+
+/*------------------------------------------
+  Responsividade e Ajustes Finais
+-------------------------------------------*/
+@media (max-width: 1024px) {
+  html {
+    font-size: 15px;
+  }
+
+  .card {
+    padding: 1.25rem 1.5rem;
+  }
+
+  header h1#site-title {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+
+  header h1#site-title {
+    font-size: 2rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    margin: 1rem auto;
+    padding: 0 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
